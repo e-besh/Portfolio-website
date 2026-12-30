@@ -26,14 +26,12 @@ const Navbar = ({ theme, setTheme }) => {
       }`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-xl font-bold tracking-tight hover:text-primary"
-        >
+        {/* Logo */}
+        <a href="#" className="text-xl font-bold tracking-tight hover:text-primary">
           EB<span className="text-primary">.</span>
         </a>
 
-        {/* desktop nav */}
+        {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-1">
           <div className="glass rounded-full px-2 py-1 flex items-center gap-1">
             {navLinks.map((link, index) => (
@@ -48,7 +46,7 @@ const Navbar = ({ theme, setTheme }) => {
           </div>
         </div>
 
-        {/* Right side: theme toggle + contact */}
+        {/* Desktop: theme toggle + contact */}
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle theme={theme} setTheme={setTheme} />
           <a href="#contact">
@@ -56,17 +54,20 @@ const Navbar = ({ theme, setTheme }) => {
           </a>
         </div>
 
-        {/* mobile toggle */}
-        <button
-          className="md:hidden p-2 text-foreground cursor-pointer"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile: theme toggle + hamburger — BOTH always visible */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle theme={theme} setTheme={setTheme} />
+          <button
+            className="p-2 text-foreground cursor-pointer"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
-      {/* mobile menu */}
+      {/* Mobile menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden glass-strong animate-fade-in">
           <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
@@ -80,12 +81,6 @@ const Navbar = ({ theme, setTheme }) => {
                 {link.label}
               </a>
             ))}
-
-            <div className="flex items-center justify-between pt-2">
-              <span className="text-sm text-muted-foreground">Theme</span>
-              <ThemeToggle theme={theme} setTheme={setTheme} />
-            </div>
-
             <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
               <Button className="w-full">Contact Me</Button>
             </a>
