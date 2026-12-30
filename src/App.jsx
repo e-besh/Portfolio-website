@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import "./App.css";
 import Navbar from "./layout/Navbar";
 import Hero from "./sections/Hero";
@@ -7,11 +8,25 @@ import Experience from "./sections/Experience";
 import Services from "./sections/Services";
 import Contact from "./sections/Contact";
 import Footer from "./layout/Footer";
+import Chatbot from "./components/Chatbot";
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) return saved;
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   return (
-    <div className="min-h-screen overflow-x-hidden ">
-      <Navbar />
+    <div className="min-h-screen overflow-x-hidden">
+      <Navbar theme={theme} setTheme={setTheme} />
       <main>
         <Hero />
         <About />
@@ -21,6 +36,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <Chatbot />
     </div>
   );
 }
