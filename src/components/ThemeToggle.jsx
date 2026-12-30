@@ -7,7 +7,8 @@ const ThemeToggle = ({ theme, setTheme }) => {
     <button
       onClick={toggle}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="w-10 h-10 rounded-xl border border-border bg-surface/60 backdrop-blur-md flex items-center justify-center text-foreground hover:border-primary/50 hover:text-primary transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      className="w-10 h-10 shrink-0 rounded-xl border border-border bg-surface/60 backdrop-blur-md flex items-center justify-center text-foreground hover:border-primary/50 hover:text-primary transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       {theme === "dark" ? (
         <Sun className="w-5 h-5" />

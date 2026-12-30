@@ -3,9 +3,13 @@ import { SiGithub, SiX } from "@icons-pack/react-simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 
 const socialLinks = [
-  { icon: SiGithub, href: "#", label: "GitHub" },
-  { icon: FaLinkedin, href: "#", label: "LinkedIn" },
-  { icon: SiX, href: "#", label: "Twitter" },
+  { icon: SiGithub, href: "https://github.com/e-besh", label: "GitHub" },
+  {
+    icon: FaLinkedin,
+    href: "https://linkedin.com/in/enas-beshir-a98084335",
+    label: "LinkedIn",
+  },
+  { icon: SiX, href: "https://twitter.com/enasbeshir", label: "Twitter" },
 ];
 
 const footerLinks = [

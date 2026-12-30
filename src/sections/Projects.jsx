@@ -101,7 +101,7 @@ const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="absolute inset-0 w-full h-full object-contain rounded-lg shadow-mdtransition-transform duration-700 group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-contain rounded-lg shadow-md transition-transform duration-700 group-hover:scale-110"
                 />
 
                 {/* Gradient Overlay */}

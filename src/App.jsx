@@ -11,12 +11,10 @@ import Footer from "./layout/Footer";
 import Chatbot from "./components/Chatbot";
 
 function App() {
+  // Always default to dark. Only use a saved value if the user explicitly chose one.
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-    return window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
+    return saved === "light" ? "light" : "dark";
   });
 
   useEffect(() => {

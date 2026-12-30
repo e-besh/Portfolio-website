@@ -5,12 +5,11 @@ import { SiGithub } from "@icons-pack/react-simple-icons";
 import { FaLinkedin } from "react-icons/fa";
 
 const skills = [
-  
-   "Html",
-   "Java Script",
-   "Css",
-   "Tailwind css",
-   "React",
+  "Html",
+  "Java Script",
+  "Css",
+  "Tailwind css",
+  "React",
   "Node.js",
   "MySQL",
   "Express",
@@ -73,12 +72,8 @@ const Hero = () => {
                 </span>
                 {/* Line 2 */}
                 <span className="block mt-2">
-                 
-                  <span className="font-serif italic font-normal text-white">
-                  
-                  </span>
+                  <span className="font-serif italic font-normal text-white"></span>
                 </span>
-                
               </h1>
 
               {/* Description */}
@@ -166,7 +161,7 @@ const Hero = () => {
             Technologies I work with
           </p>
           <div className="relative overflow-hidden">
-            <div className="flex animate-marquee">
+            <div className="flex animate-marquee min-w-max">
               {[...skills, ...skills].map((skill, idk) => (
                 <div key={idk} className="flex-shrink-0 px-8 py-4 ">
                   <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
